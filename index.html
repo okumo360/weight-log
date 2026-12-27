@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover : iPhone の画面端(ノッチ等)まで使う -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>体重・体調記録</title>
+
+  <!-- ホーム画面に追加したとき、アプリのように表示するための設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="体重記録">
+  <meta name="theme-color" content="#f3f5f4">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>体重・体調記録</h1>
+
+    <!-- 入力フォーム -->
+    <form id="record-form" class="card" novalidate>
+      <h2 id="form-title">今日の記録</h2>
+
+      <div class="field">
+        <label for="date">日付</label>
+        <input type="date" id="date">
+        <p class="error" id="date-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="weight">体重(kg)</label>
+        <!-- inputmode="decimal" : iPhone で小数点付きテンキーが出る -->
+        <input type="text" id="weight" inputmode="decimal" autocomplete="off" placeholder="例: 68.4">
+        <p class="error" id="weight-error" role="alert"></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>体調</legend>
+        <div class="conditions">
+          <label><input type="radio" name="condition" value="5"><span>とても<wbr>良い</span></label>
+          <label><input type="radio" name="condition" value="4"><span>良い</span></label>
+          <label><input type="radio" name="condition" value="3" checked><span>普通</span></label>
+          <label><input type="radio" name="condition" value="2"><span>悪い</span></label>
+          <label><input type="radio" name="condition" value="1"><span>とても<wbr>悪い</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="memo">メモ(任意)</label>
+        <textarea id="memo" rows="2" maxlength="200"></textarea>
+      </div>
+
+      <p class="error" id="save-error" role="alert"></p>
+      <button type="submit" id="save-button" class="primary">保存</button>
+      <button type="button" id="cancel-button" class="secondary" hidden>キャンセル</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <!-- 記録の一覧 -->
+    <section>
+      <h2>記録一覧</h2>
+      <p class="error" id="load-error" role="alert"></p>
+      <p id="empty-message" class="empty" hidden>まだ記録がありません</p>
+      <ul id="record-list"></ul>
+    </section>
+
+    <!-- バックアップ(記録の書き出し・読み込み) -->
+    <section class="backup">
+      <h2>バックアップ</h2>
+      <div class="backup-actions">
+        <button type="button" id="export-button" class="secondary">書き出す</button>
+        <button type="button" id="import-button" class="secondary">読み込む</button>
+      </div>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+      <p class="error" id="backup-error" role="alert"></p>
+      <p class="status" id="backup-status" role="status"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
