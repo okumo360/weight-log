@@ -58,5 +58,5 @@
 
 ## 未決事項
 
-- **iPhone 実機での開き方**: GitHub Pages で公開(URLは公開後に追記)
+- **iPhone 実機での開き方**: GitHub Pages で公開済み(2026-12-27)。URL: https://okumo360.github.io/weight-log/
 - **データのバックアップ**: 解決済み。書き出し・読み込み機能を追加した(「できること」6)
